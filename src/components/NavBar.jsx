@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useState } from "react";
 
 const NavBar = () => {
@@ -5,36 +6,37 @@ const NavBar = () => {
   const [activeLink, setActiveLink] = useState("About");
 
   const navItems = [
-    { label: "About", href: "#" },
-    { label: "Rooms & Suites", href: "#" },
-    { label: "Amenities", href: "#" },
-    { label: "Dining", href: "#" },
-    { label: "Contact Us", href: "#" },
+    { label: "About", href: "/about" },
+    { label: "Rooms & Suites", href: "/rooms" },
+    { label: "Amenities", href: "/amenities" },
+    { label: "Dining", href: "/dining" },
+    { label: "Contact Us", href: "/contact" },
   ];
 
   return (
     <nav className="sticky top-0 z-50 py-4 px-4 md:px-8">
-      {/* Main Nav Container */}
       <div className="container mx-auto">
         <div className="relative">
           {/* Glass Effect Nav Background */}
-          <div className="absolute inset-0 bg-white/90 backdrop-blur-lg rounded-3xl shadow-xl border border-white/20"></div>
+          <div className="absolute inset-0 bg-white/90 rounded-3xl shadow-xl border border-white/20"></div>
 
-          {/* Nav Content */}
           <div className="relative z-10">
             <div className="flex items-center justify-between px-6 py-4">
-              {/* Logo/Title */}
+              {/* Logo/Title with Link to Home */}
               <div className="flex items-center">
-                <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 tracking-tight">
-                  Hotel Barahi
-                </h1>
+                <Link to="/" onClick={() => setActiveLink("About")}>
+                  <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 tracking-tight hover:text-orange-600 transition-colors">
+                    Hotel Barahi
+                  </h1>
+                </Link>
               </div>
 
               {/* Desktop Navigation Links */}
               <div className="hidden md:flex items-center space-x-1">
                 {navItems.map((item) => (
-                  <button
+                  <Link
                     key={item.label}
+                    to={item.href}
                     onClick={() => setActiveLink(item.label)}
                     className={`px-6 py-3 rounded-2xl text-lg font-medium transition-all duration-300 ${
                       activeLink === item.label
@@ -43,7 +45,7 @@ const NavBar = () => {
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 ))}
               </div>
 
@@ -94,28 +96,26 @@ const NavBar = () => {
               <div className="px-6 pb-6 pt-2 border-t border-gray-200/50">
                 <div className="space-y-2">
                   {navItems.map((item) => (
-                    <button
+                    <Link
                       key={item.label}
+                      to={item.href}
                       onClick={() => {
                         setActiveLink(item.label);
                         setIsMenuOpen(false);
                       }}
-                      className={`w-full text-left px-4 py-4 rounded-2xl text-lg font-medium transition-all duration-300 ${
+                      className={`block w-full text-left px-4 py-4 rounded-2xl text-lg font-medium transition-all duration-300 ${
                         activeLink === item.label
                           ? "text-orange-600 bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 shadow-sm"
                           : "text-gray-900 hover:text-orange-600 hover:bg-gray-50"
                       }`}
                     >
                       {item.label}
-                    </button>
+                    </Link>
                   ))}
 
                   <div className="grid grid-cols-2 gap-3 pt-4">
                     <button className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-4 px-4 rounded-full shadow-md transition-all duration-300">
                       Book Now
-                    </button>
-                    <button className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-4 px-4 rounded-full border border-gray-700 shadow-md transition-all duration-300">
-                      Restart
                     </button>
                   </div>
                 </div>

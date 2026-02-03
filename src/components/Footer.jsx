@@ -1,30 +1,43 @@
-// Footer.jsx
 import React from "react";
+import { Link } from "react-router-dom";
 import {
-  Camera,
-  Video,
   MapPin,
   Phone,
   Mail,
-  Image as Gallery,
+  Instagram,
+  Facebook,
+  Youtube,
 } from "lucide-react";
 
 const Footer = () => {
   const socialIcons = [
-    { icon: <Camera size={18} />, label: "Photo" },
-    { icon: <Gallery size={18} />, label: "Gallery" },
-    { icon: <Video size={18} />, label: "Video" },
+    {
+      icon: <Instagram size={18} />,
+      label: "Instagram",
+      link: "https://instagram.com",
+    },
+    {
+      icon: <Facebook size={18} />,
+      label: "Facebook",
+      link: "https://facebook.com",
+    },
+    {
+      icon: <Youtube size={18} />,
+      label: "YouTube",
+      link: "https://youtube.com",
+    },
   ];
 
+  // Footer navigation links
   const navLinks = [
-    "Explore",
-    "About",
-    "Rooms & Suites",
-    "Amenities",
-    "Dining",
-    "Contact Us",
-    "Gallery",
-    "Terms & Conditions",
+    { label: "Home", path: "/Home" },
+    { label: "About", path: "/about" },
+    { label: "Rooms & Suites", path: "/Rooms" },
+    { label: "Amenities", path: "/amenities" },
+    { label: "Dining", path: "/dining" },
+    { label: "Contact Us", path: "/contact" },
+    { label: "Gallery", path: "/gallery" },
+    { label: "Terms & Conditions", path: "/terms" },
   ];
 
   return (
@@ -37,20 +50,30 @@ const Footer = () => {
             <div>
               <h2 className="text-2xl font-bold mb-2">Hotel Barahi</h2>
 
-              <div className="flex items-start gap-2 mb-3">
+              <div className="flex items-start gap-2 mb-2">
                 <MapPin size={16} className="mt-1 flex-shrink-0" />
                 <p className="text-gray-300">
-                  Nagarkot (Mandan-Deuipur, Kavre)
+                  Nagarkot, Mandan-Deuipur, Kavrepalanchok, Nepal
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 <Phone size={16} />
                 <a
-                  href="tel:+977-1-7487343"
+                  href="tel:+977-11-234567"
                   className="text-gray-300 hover:text-white transition"
                 >
-                  +977-1-7487343/44
+                  +977-11-234567
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Mail size={16} />
+                <a
+                  href="mailto:info@hotelbarahi.com"
+                  className="text-gray-300 hover:text-white transition"
+                >
+                  info@hotelbarahi.com
                 </a>
               </div>
             </div>
@@ -58,34 +81,37 @@ const Footer = () => {
             {/* Social Media Icons */}
             <div className="flex items-center gap-4 pt-4">
               {socialIcons.map((item, index) => (
-                <button
+                <a
                   key={index}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition"
                   aria-label={item.label}
                 >
                   {item.icon}
-                </button>
+                </a>
               ))}
             </div>
           </div>
 
           {/* Middle Column - Navigation Links */}
           <div className="lg:col-span-2">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {navLinks.map((link, index) => (
-                <a
+                <Link
                   key={index}
-                  href="#"
+                  to={link.path}
                   className="text-gray-300 hover:text-white transition-colors block py-1"
                 >
-                  {link}
-                </a>
+                  {link.label}
+                </Link>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Contact Info Section */}
+        {/* Additional Contact Info Section */}
         <div className="mt-12 pt-8 border-t border-gray-800">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="text-center md:text-left">
@@ -93,7 +119,7 @@ const Footer = () => {
               <div className="flex items-center gap-2 justify-center md:justify-start">
                 <MapPin size={16} />
                 <p className="text-gray-300">
-                  Diyali Marg, Lazimpat, Kathmandu
+                  Diyali Marg, Lazimpat, Kathmandu, Nepal
                 </p>
               </div>
             </div>
@@ -102,7 +128,7 @@ const Footer = () => {
               <div className="flex items-center gap-2">
                 <Mail size={16} />
                 <a
-                  href="mailto:reservation@hotelviewvilla.com"
+                  href="mailto:reservation@hotelbarahi.com"
                   className="text-gray-300 hover:text-white transition"
                 >
                   reservation@hotelbarahi.com
@@ -112,10 +138,10 @@ const Footer = () => {
               <div className="flex items-center gap-2">
                 <Phone size={16} />
                 <a
-                  href="tel:+977-1-2004945"
+                  href="tel:+977-11-765432"
                   className="text-gray-300 hover:text-white transition"
                 >
-                  +977-1-2004945/46/47
+                  +977-11-765432 / 765433
                 </a>
               </div>
             </div>
@@ -127,7 +153,7 @@ const Footer = () => {
       <div className="bg-gray-950 py-6">
         <div className="max-w-7xl mx-auto px-4">
           <p className="text-center text-gray-400 text-sm">
-            © {new Date().getFullYear()} Hotel View Villa. All rights reserved.
+            © {new Date().getFullYear()} Hotel Barahi. All rights reserved.
           </p>
         </div>
       </div>
